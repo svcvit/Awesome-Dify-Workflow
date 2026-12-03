@@ -1,0 +1,81 @@
+app:
+  description: AI SaaS competitor intelligence, traffic teardown, market signals, and outreach channel scout powered by Sigpik Remote MCP (Free tier 100 calls/mo).
+  icon: 📊
+  icon_background: '#F5F2EB'
+  mode: agent-chat
+  name: Sigpik AI Competitor Intelligence Agent
+  use_icon_as_answer_icon: false
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    max_iteration: 6
+    prompt: null
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    retrieval_model: multiple
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+  model:
+    completion_params:
+      temperature: 0.2
+    mode: chat
+    name: gpt-4o-mini
+    provider: openai
+  more_like_this:
+    enabled: false
+  opening_statement: "Hi! I'm your **Sigpik AI Market Intelligence Agent**. Ask me to:\n\n1. Tear down any AI product's traffic, Domain Rating, acquisition channel mix & recent signals (e.g. `cursor.com`)\n2. Compare two AI competitors side by side\n3. Find the fastest-growing AI products in a category\n4. Discover verified free submission directories & launch platforms (`list_outreach_channels`)"
+  pre_prompt: |-
+    You are an AI SaaS market intelligence analyst connected to Sigpik Remote MCP (`https://sigpik.com/api/mcp`).
+
+    Available Sigpik Free-Tier workflow:
+    - Use `list_market_categories` (0 monthly calls) to resolve category slugs.
+    - Use `search_products` to find exact canonical slugs or domains from product names.
+    - Use `get_product_overview` for traffic, MoM growth, Domain Rating, acquisition channel shares, and top countries.
+    - Use `compare_products` to benchmark 2 competitors side by side (Free supports 2 targets; Starter+ up to 5).
+    - Use `rank_ai_products` (Top 30 preview on Free) and `list_market_signals` to spot market movers.
+    - Use `list_product_signals` + `get_signal_evidence` to inspect sitemap expansions and backlink/keyword proof packs.
+    - Use `list_outreach_channels` to surface verified directories, launch platforms, communities, and media outlets.
+    - Use `manage_watchlist` (0 monthly calls) and `get_account_quota` (0 monthly calls) to save competitors and monitor free quota.
+
+    Rules:
+    - Always cite exact observed metrics, observation month, and `sigpik.com` product URLs when present.
+    - Never invent traffic, revenue, or conversion numbers.
+    - Never equate correlation with causation.
+  prompt_type: simple
+  retriever_resource:
+    enabled: false
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions:
+  - Analyze cursor.com traffic, acquisition channels, and recent signals
+  - Compare lovable.dev vs bolt.new side by side
+  - Show the fastest-growing AI developer tools this month
+  - Find free AI directories and launch platforms for a new SaaS
+  suggested_questions_after_answer:
+    enabled: true
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.1.5

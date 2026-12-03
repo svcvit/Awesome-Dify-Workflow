@@ -148,6 +148,13 @@ sandbox 运行pandas，numpy>2.0，matplotlib，scikit-learn 代码老报错，�
 
 你可以参考下面每个 yml 的描述，找到你需要的 Workflow，然后在 DSL 文件夹中找到对应的文件，复制文件的 URL，导入自己的 Dify 账号即可。
 
+## 2026-12-03更新
+
+| 文件 | 描述 | 来源 |
+| --- | --- | --- |
+| `sigpik-ai-competitor-intelligence-agent.yml` | 接入 **Sigpik Remote MCP**（`https://sigpik.com/api/mcp`）的 AI SaaS 竞品分析与出海分发助手，支持流量趋势、获客渠道占比、竞品横评与免费外链目录筛选（免费账户含 100 次/月额度）。配置指南见 [sigpik-mcp](https://github.com/ningshenlo/sigpik-mcp)。 | [Sigpik](https://sigpik.com/developers) |
+
+
 ## 2025-06-06更新
 
 | 文件                               | 描述                                                                                                                                                                           | 来源                                                                |

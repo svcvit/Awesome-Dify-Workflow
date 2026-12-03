@@ -113,6 +113,13 @@ All DSLs are in workflow mode, which can be conveniently published as tools and 
 
 # DSL Directory
 
+## 2026-12-03 Update
+
+| File | Description | Source |
+| --- | --- | --- |
+| `sigpik-ai-competitor-intelligence-agent.yml` | AI SaaS competitor intelligence, traffic teardown, signal monitoring & outreach channel scout agent powered by **Sigpik Remote MCP** (`https://sigpik.com/api/mcp`, Free tier: 100 calls/mo). Setup guide at [sigpik-mcp](https://github.com/ningshenlo/sigpik-mcp). | [Sigpik](https://sigpik.com/developers) |
+
+
 You can refer to the description of each yml below to find the Workflow you need, then locate the corresponding file in the DSL folder, copy the file's URL, and import it into your Dify account.
 
 ## 2025-04-17 Update
