@@ -27,7 +27,7 @@
 </tr>
 <tr>
 <td width="180"><a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd"><img src="assets/partners/logos/opendesign.svg" alt="OpenDesign" width="150"></a></td>
-<td>感谢 OpenDesign 赞助本项目！工作流已经跑通，界面却还停在“能用就行”？<b>OpenDesign 是首个协作式 AI 设计 Agent 工作台</b>：用一句需求描述开场，交给你熟悉的编程 Agent（如 Claude Code、Codex）或 OpenDesign Cloud，生成符合设计系统的原型；分享给团队收集反馈，再让 Agent 在同一个项目里接着打磨，不用在设计稿、截图和聊天记录之间来回搬运。项目基于 Apache 2.0 开源，技能、模板、设计系统和插件都能按自己的流程调整。Dify 负责把流程跑通，OpenDesign 负责让它好看又好用。通过<a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd">此链接</a>开始体验！</td>
+<td>感谢 OpenDesign 赞助本项目！OpenDesign 是 GitHub 100K+ Star 的开源 AI 设计与多模态创作平台，旗下 OpenDesign Router 提供高性价比的一站式模型聚合订阅与 API 服务：仅一个 Key 即可在 Dify（OpenAI 兼容接口）、Claude Code、Codex 及各类 Agent 工作流中稳定调用 Claude、GPT、Gemini、DeepSeek 等 100+ 主流大模型，以及 Nano Banana 3、Seedream 5.5、Seedance、HappyWan 等最新生图与视频多模态模型。通过<a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd">此链接</a>注册并首单订阅，还可额外获赠 1 张额度重置卡！</td>
 </tr>
 
 
