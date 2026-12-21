@@ -25,6 +25,10 @@
 <td width="180"><a href="https://www.compshare.cn/coding-plan?ytag=GPU_YY_YX_git_Awesome-Dify-Workflow"><img src="assets/partners/logos/ucloud.png" alt="优云智算" width="150"></a></td>
 <td>感谢优云智算赞助了本项目！优云智算是UCloud旗下AI云平台，提供稳定、全面的国内外模型API，仅一个key即可调用。主打包月、按量的高性价比 Coding Plan 套餐，基于官方2~5折优惠。支持接入 Claude Code、Codex 及 API 调用。支持企业高并发、7*24技术支持、自助开票。通过<a href="https://www.compshare.cn/coding-plan?ytag=GPU_YY_YX_git_Awesome-Dify-Workflow">此链接</a>注册的用户，可得免费5元平台体验金！</td>
 </tr>
+<tr>
+<td width="180"><a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd"><img src="assets/partners/logos/opendesign.svg" alt="OpenDesign" width="150"></a></td>
+<td>感谢 OpenDesign 赞助本项目！工作流已经跑通，界面却还停在“能用就行”？<b>OpenDesign 是首个协作式 AI 设计 Agent 工作台</b>：用一句需求描述开场，交给你熟悉的编程 Agent（如 Claude Code、Codex）或 OpenDesign Cloud，生成符合设计系统的原型；分享给团队收集反馈，再让 Agent 在同一个项目里接着打磨，不用在设计稿、截图和聊天记录之间来回搬运。项目基于 Apache 2.0 开源，技能、模板、设计系统和插件都能按自己的流程调整。Dify 负责把流程跑通，OpenDesign 负责让它好看又好用。通过<a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd">此链接</a>开始体验！</td>
+</tr>
 
 
 </table>

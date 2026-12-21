@@ -13,6 +13,20 @@ Share some useful Dify workflows, suitable for both personal use and learning. P
 
 All Workflows are basically **free** to use. More Workflows are being collected and organized...
 
+## ❤️ Sponsors
+
+<details open>
+<summary>Click to collapse</summary>
+
+<table>
+<tr>
+<td width="180"><a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd"><img src="assets/partners/logos/opendesign.svg" alt="OpenDesign" width="150"></a></td>
+<td>Thanks to OpenDesign for sponsoring this project! Your workflow runs, but the UI is still stuck at "good enough"? <b>OpenDesign is the first collaborative AI design agent workspace</b>: start from a plain description, then use the coding agent you already know (Claude Code, Codex, and more) or OpenDesign Cloud to build prototypes that follow your design system. Share them with your team, collect feedback, and let the agent keep refining in the same project, with no more shuttling between mockups, screenshots and chat threads. It is open source under Apache 2.0, so skills, templates, design systems and plugins can all be shaped to your own process. Dify gets the flow working; OpenDesign makes it look good. <a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_096&ref=aa69d52ca2c64d45b073235e4cc826cd">Try it here</a>!</td>
+</tr>
+</table>
+
+</details>
+
 ## Sharing Group
 A wechat sharing group has been created, feel free to join if interested. If you have questions about workflows, we can discuss them together. (Updated 2025/04/17)
 - The main groups are over 200 members. Add the group owner's friend, mention "dify", and you'll be added to a larger group. However, WeChat risk control sometimes prevents adding, you can try again later.
