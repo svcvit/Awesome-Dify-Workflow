@@ -1,0 +1,330 @@
+app:
+  description: >-
+    Convert public academic papers, financial filings, invoices, and manuals into 2-column
+    de-interleaved LLM Markdown, structured JSON/Markdown/CSV tables, citations/DOIs, and
+    token-aware semantic ragChunks[] in under 30 seconds using Apify's Free plan ($5/mo
+    credits, no credit card required).
+  icon: "\U0001F4C4"
+  icon_background: '#EDE9FE'
+  mode: workflow
+  name: PDF to Markdown, Tables & Semantic RAG Pipeline
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: '0.1.5'
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225800001-source-1767225800002-target
+      source: '1767225800001'
+      sourceHandle: source
+      target: '1767225800002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225800001-source-1767225800003-target
+      source: '1767225800001'
+      sourceHandle: source
+      target: '1767225800003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225800002-source-1767225800004-target
+      source: '1767225800002'
+      sourceHandle: source
+      target: '1767225800004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225800003-source-1767225800004-target
+      source: '1767225800003'
+      sourceHandle: source
+      target: '1767225800004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: template-transform
+        targetType: end
+      id: 1767225800004-source-1767225800005-target
+      source: '1767225800004'
+      sourceHandle: source
+      target: '1767225800005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: Pre-filled with the public Attention Is All You Need paper for an instant first run.
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: https://arxiv.org/pdf/1706.03762
+          label: Public PDF URL (HTTP/HTTPS)
+          max_length: 512
+          options: []
+          required: true
+          type: text-input
+          variable: pdf_url
+        - default: 8
+          label: Max Pages to Parse (1-150)
+          options: []
+          required: false
+          type: number
+          variable: max_pages
+        - default: 512
+          label: Semantic RAG Chunk Size (Tokens)
+          options: []
+          required: false
+          type: number
+          variable: chunk_size_tokens
+        - default: 64
+          label: Semantic RAG Chunk Overlap (Tokens)
+          options: []
+          required: false
+          type: number
+          variable: chunk_overlap_tokens
+      height: 168
+      id: '1767225800001'
+      position:
+        x: 80
+        y: 220
+      positionAbsolute:
+        x: 80
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: De-interleave 2-column layouts into LLM Markdown, citations/DOIs & semantic ragChunks[].
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Convert PDF to Markdown & RAG Chunks
+        tool_configurations: {}
+        tool_label: PDF to LLM Markdown, Tables, Citations & Semantic RAG Chunks
+        tool_name: pdf_to_markdown_tables
+        tool_parameters:
+          action:
+            type: constant
+            value: convert
+          chunk_overlap_tokens:
+            type: variable
+            value:
+            - '1767225800001'
+            - chunk_overlap_tokens
+          chunk_size_tokens:
+            type: variable
+            value:
+            - '1767225800001'
+            - chunk_size_tokens
+          extract_tables:
+            type: constant
+            value: true
+          generate_chunks:
+            type: constant
+            value: true
+          max_pages:
+            type: variable
+            value:
+            - '1767225800001'
+            - max_pages
+          urls:
+            type: mixed
+            value: '{{#1767225800001.pdf_url#}}'
+        type: tool
+      height: 90
+      id: '1767225800002'
+      position:
+        x: 400
+        y: 140
+      positionAbsolute:
+        x: 400
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Extract column-aligned structured tables as JSON objects, Markdown & CSV.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Extract Structured PDF Tables
+        tool_configurations: {}
+        tool_label: PDF to LLM Markdown, Tables, Citations & Semantic RAG Chunks
+        tool_name: pdf_to_markdown_tables
+        tool_parameters:
+          action:
+            type: constant
+            value: tables
+          max_pages:
+            type: variable
+            value:
+            - '1767225800001'
+            - max_pages
+          urls:
+            type: mixed
+            value: '{{#1767225800001.pdf_url#}}'
+        type: tool
+      height: 90
+      id: '1767225800003'
+      position:
+        x: 400
+        y: 300
+      positionAbsolute:
+        x: 400
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Assemble Markdown summary + extracted tables ready for Dify Knowledge Pipelines or LLMs.
+        selected: false
+        template: |
+          # PDF to Markdown, Tables & Semantic RAG Pipeline Output
+
+          - **Source PDF:** {{ pdf_url }}
+          - **Max Pages:** {{ max_pages }}
+          - **RAG Chunking:** {{ chunk_size_tokens }} tokens (overlap {{ chunk_overlap_tokens }})
+
+          ---
+
+          ## 1. De-Interleaved LLM Markdown, Citations & Semantic RAG Chunks
+          {{ converted_summary }}
+
+          ---
+
+          ## 2. Extracted Structured Tables (JSON / Markdown / CSV)
+          {{ tables_summary }}
+        title: Assemble RAG Summary
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1767225800001'
+          - pdf_url
+          variable: pdf_url
+        - value_selector:
+          - '1767225800001'
+          - max_pages
+          variable: max_pages
+        - value_selector:
+          - '1767225800001'
+          - chunk_size_tokens
+          variable: chunk_size_tokens
+        - value_selector:
+          - '1767225800001'
+          - chunk_overlap_tokens
+          variable: chunk_overlap_tokens
+        - value_selector:
+          - '1767225800002'
+          - text
+          variable: converted_summary
+        - value_selector:
+          - '1767225800003'
+          - text
+          variable: tables_summary
+      height: 90
+      id: '1767225800004'
+      position:
+        x: 720
+        y: 220
+      positionAbsolute:
+        x: 720
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Output formatted Markdown summary plus full JSON document (with ragChunks[]) and tables.
+        outputs:
+        - value_selector:
+          - '1767225800004'
+          - output
+          variable: rag_summary
+        - value_selector:
+          - '1767225800002'
+          - json
+          variable: document_json
+        - value_selector:
+          - '1767225800003'
+          - json
+          variable: tables_json
+        selected: false
+        title: End
+        type: end
+      height: 116
+      id: '1767225800005'
+      position:
+        x: 1040
+        y: 220
+      positionAbsolute:
+        x: 1040
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

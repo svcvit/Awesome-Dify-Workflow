@@ -1,0 +1,383 @@
+app:
+  description: >-
+    Qualify B2B target accounts in under 30 seconds using Apify's Free plan ($5/mo credits,
+    no credit card required). Chains 6-engine ATS hiring-intent signals, 252-rule domain
+    tech-stack/RDAP/AI-crawler/security audits, and Cloudflare-decoded website contacts +
+    JSON-LD into a CRM-ready Markdown & JSON brief.
+  icon: "\U0001F3AF"
+  icon_background: '#E0F2FE'
+  mode: workflow
+  name: B2B Hiring-Intent & Account Lead Enricher
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: '0.1.5'
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225600001-source-1767225600002-target
+      source: '1767225600001'
+      sourceHandle: source
+      target: '1767225600002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225600001-source-1767225600003-target
+      source: '1767225600001'
+      sourceHandle: source
+      target: '1767225600003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225600001-source-1767225600004-target
+      source: '1767225600001'
+      sourceHandle: source
+      target: '1767225600004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225600002-source-1767225600005-target
+      source: '1767225600002'
+      sourceHandle: source
+      target: '1767225600005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225600003-source-1767225600005-target
+      source: '1767225600003'
+      sourceHandle: source
+      target: '1767225600005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225600004-source-1767225600005-target
+      source: '1767225600004'
+      sourceHandle: source
+      target: '1767225600005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: template-transform
+        targetType: end
+      id: 1767225600005-source-1767225600006-target
+      source: '1767225600005'
+      sourceHandle: source
+      target: '1767225600006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: Pre-filled with verified public defaults for an instant first run.
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: greenhouse:vercel,ashby:linear
+          label: Target ATS Boards / Companies
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: companies
+        - default: linear.app
+          label: Primary Company Domain (TechStack & Contacts)
+          max_length: 128
+          options: []
+          required: true
+          type: text-input
+          variable: company_domain
+        - default: 3
+          label: Max Priority Contact Subpages (0-14)
+          options: []
+          required: false
+          type: number
+          variable: max_subpages
+      height: 142
+      id: '1767225600001'
+      position:
+        x: 80
+        y: 260
+      positionAbsolute:
+        x: 80
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Compute 6-engine ATS hiring velocity (0-100), AI/Enterprise/Security flags & salary signals.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: ATS Hiring-Intent Signals
+        tool_configurations: {}
+        tool_label: ATS Jobs & B2B Hiring Intent (6 ATS Engines)
+        tool_name: ats_hiring_intent
+        tool_parameters:
+          action:
+            type: constant
+            value: hiring_signals
+          companies:
+            type: mixed
+            value: '{{#1767225600001.companies#}}'
+          preset:
+            type: constant
+            value: none
+        type: tool
+      height: 90
+      id: '1767225600002'
+      position:
+        x: 400
+        y: 100
+      positionAbsolute:
+        x: 400
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 252 tech-stack rules, RFC 9309 AI-crawler policies, A-F security grades, RDAP, DNS & TLS.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Domain TechStack, AI & Security Audit
+        tool_configurations: {}
+        tool_label: Domain Tech-Stack (252 Rules), RDAP, AI-Crawler & Security Grades
+        tool_name: domain_techstack_rdap
+        tool_parameters:
+          action:
+            type: constant
+            value: analyze
+          domains:
+            type: mixed
+            value: '{{#1767225600001.company_domain#}}'
+          include_ai_readiness:
+            type: constant
+            value: true
+          include_dns:
+            type: constant
+            value: true
+          include_http_techstack:
+            type: constant
+            value: true
+          include_rdap:
+            type: constant
+            value: true
+          include_tls:
+            type: constant
+            value: true
+        type: tool
+      height: 90
+      id: '1767225600003'
+      position:
+        x: 400
+        y: 260
+      positionAbsolute:
+        x: 400
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Depth-1 /contact & /about crawl with Cloudflare email XOR decoding, /llms.txt & JSON-LD.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Website Contacts & Schema Enricher
+        tool_configurations: {}
+        tool_label: Website Contacts, Cloudflare Decoder, /llms.txt & JSON-LD
+        tool_name: website_contact_schema
+        tool_parameters:
+          action:
+            type: constant
+            value: contacts
+          check_llms_txt:
+            type: constant
+            value: true
+          max_subpages:
+            type: variable
+            value:
+            - '1767225600001'
+            - max_subpages
+          urls:
+            type: mixed
+            value: '{{#1767225600001.company_domain#}}'
+        type: tool
+      height: 90
+      id: '1767225600004'
+      position:
+        x: 400
+        y: 420
+      positionAbsolute:
+        x: 400
+        y: 420
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Combine ATS hiring intent, domain technographics & website contacts into a single brief.
+        selected: false
+        template: |
+          # B2B Account Qualification & Lead Enrichment Brief
+
+          - **ATS Targets:** {{ companies }}
+          - **Primary Domain:** {{ company_domain }}
+
+          ---
+
+          ## 1. ATS Hiring-Intent & Salary Signals
+          {{ ats_summary }}
+
+          ---
+
+          ## 2. Domain Tech-Stack (252 Rules), AI-Crawler & A-F Security Audit
+          {{ domain_summary }}
+
+          ---
+
+          ## 3. Website Contacts, Cloudflare Emails, /llms.txt & JSON-LD
+          {{ contacts_summary }}
+        title: Assemble Account Brief
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1767225600001'
+          - companies
+          variable: companies
+        - value_selector:
+          - '1767225600001'
+          - company_domain
+          variable: company_domain
+        - value_selector:
+          - '1767225600002'
+          - text
+          variable: ats_summary
+        - value_selector:
+          - '1767225600003'
+          - text
+          variable: domain_summary
+        - value_selector:
+          - '1767225600004'
+          - text
+          variable: contacts_summary
+      height: 90
+      id: '1767225600005'
+      position:
+        x: 720
+        y: 260
+      positionAbsolute:
+        x: 720
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Return both the formatted Markdown brief and raw JSON payloads for CRM sync.
+        outputs:
+        - value_selector:
+          - '1767225600005'
+          - output
+          variable: qualification_brief
+        - value_selector:
+          - '1767225600002'
+          - json
+          variable: hiring_signals_json
+        - value_selector:
+          - '1767225600003'
+          - json
+          variable: domain_audit_json
+        - value_selector:
+          - '1767225600004'
+          - json
+          variable: website_contacts_json
+        selected: false
+        title: End
+        type: end
+      height: 142
+      id: '1767225600006'
+      position:
+        x: 1040
+        y: 260
+      positionAbsolute:
+        x: 1040
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
