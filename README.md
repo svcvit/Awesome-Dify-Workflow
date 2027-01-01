@@ -318,6 +318,9 @@ sandbox 运行pandas，numpy>2.0，matplotlib，scikit-learn 代码老报错，�
 | `dify_course_demo.yml`     | 自动化生成全套教程。 ![](./snapshots/GZvTSh3aYAEMAQ5.jpeg)   | [dify_course](https://github.com/pekingmuge/dify_course)  |
 | `simple-kimi.yml`     | 简易自制 Kimi ![](./snapshots/Xnip2024-10-31_17-33-34.jpg)   | [aws-samples](https://github.com/aws-samples/dify-aws-tool/tree/main/workflow)  |
 | `Claude3 Code Translation.yml`     | 不同代码种类之间的翻译工作流 ![](./snapshots/Xnip2024-10-31_17-38-34.jpg)   | [aws-samples](https://github.com/aws-samples/dify-aws-tool/tree/main/workflow)  |
+| `b2b-hiring-intent-qualifier.yml`  | 零 LLM B2B 客户线索与招聘意向评估工作流：串联 6 大 ATS 招聘信号、域名技术栈/RDAP/安全审计与官网联系信息提取，输出 CRM 就绪的 Markdown/JSON 简报。支持 Apify 免费计划运行（每月 $5 免费额度，无需信用卡）。 | [everlasting-data-dify-plugin](https://github.com/everlasting-data-labs/everlasting-data-dify-plugin/tree/main/workflows) |
+| `appstore-gplay-regression-monitor.yml` | 零 LLM Apple App Store 与 Google Play 竞品评论回归监控工作流：生成五星分布、12 类痛点主题、版本更新回归告警与 1–3 星关键差评。支持 Apify 免费计划运行（每月 $5 免费额度，无需信用卡）。 | [everlasting-data-dify-plugin](https://github.com/everlasting-data-labs/everlasting-data-dify-plugin/tree/main/workflows) |
+| `pdf-to-rag-markdown-pipeline.yml` | 零 LLM PDF 转 Markdown、表格与语义 RAG 分块工作流：将公开论文、财报、发票和手册转为双栏还原 Markdown、结构化表格、DOI 引用及 `ragChunks[]`。支持 Apify 免费计划运行（每月 $5 免费额度，无需信用卡）。 | [everlasting-data-dify-plugin](https://github.com/everlasting-data-labs/everlasting-data-dify-plugin/tree/main/workflows) |
 
 ## 聊天机器人
 

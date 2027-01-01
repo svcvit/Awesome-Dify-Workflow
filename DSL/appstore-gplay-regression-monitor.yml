@@ -1,0 +1,339 @@
+app:
+  description: >-
+    Monitor Apple App Store (iOS) and Google Play Store (Android) competitor reviews across
+    multiple countries in under 30 seconds using Apify's Free plan ($5/mo credits, no credit
+    card required). Produces 5-star histograms, 12 pain-point themes, post-update version
+    regression alerts, and filtered 1-3 star critical reviews.
+  icon: "\U0001F4F1"
+  icon_background: '#FEF3C7'
+  mode: workflow
+  name: App Store & Google Play Regression Monitor
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: '0.1.5'
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225700001-source-1767225700002-target
+      source: '1767225700001'
+      sourceHandle: source
+      target: '1767225700002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: tool
+      id: 1767225700001-source-1767225700003-target
+      source: '1767225700001'
+      sourceHandle: source
+      target: '1767225700003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225700002-source-1767225700004-target
+      source: '1767225700002'
+      sourceHandle: source
+      target: '1767225700004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1767225700003-source-1767225700004-target
+      source: '1767225700003'
+      sourceHandle: source
+      target: '1767225700004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: template-transform
+        targetType: end
+      id: 1767225700004-source-1767225700005-target
+      source: '1767225700004'
+      sourceHandle: source
+      target: '1767225700005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: Pre-filled with mixed Apple iOS + Google Play Android IDs for an instant dual-store run.
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: 1232780281,com.openai.chatgpt
+          label: Apple IDs and/or Google Play Package IDs
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: apps
+        - default: us,gb
+          label: Storefront Countries (ISO-2 CSV)
+          max_length: 64
+          options: []
+          required: true
+          type: text-input
+          variable: countries
+        - default: crash
+          label: Optional Critical Review Keyword
+          max_length: 64
+          options: []
+          required: false
+          type: text-input
+          variable: keyword
+        - default: 25
+          label: Review Sample Size Per Storefront (1-200)
+          options: []
+          required: false
+          type: number
+          variable: limit
+      height: 168
+      id: '1767225700001'
+      position:
+        x: 80
+        y: 220
+      positionAbsolute:
+        x: 80
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Extract exact 5-star histograms, 12 pain-point themes & post-update version-regression alerts.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Dual-Store Pain Points & Regressions
+        tool_configurations: {}
+        tool_label: App Store & Google Play Reviews & Regression Analyzer
+        tool_name: appstore_reviews
+        tool_parameters:
+          action:
+            type: constant
+            value: pain_points
+          countries:
+            type: mixed
+            value: '{{#1767225700001.countries#}}'
+          limit:
+            type: variable
+            value:
+            - '1767225700001'
+            - limit
+          platform:
+            type: constant
+            value: both
+          query_or_apps:
+            type: mixed
+            value: '{{#1767225700001.apps#}}'
+          sort_by:
+            type: constant
+            value: mostRecent
+        type: tool
+      height: 90
+      id: '1767225700002'
+      position:
+        x: 400
+        y: 140
+      positionAbsolute:
+        x: 400
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Pull deduplicated 1-3 star critical reviews filtered by optional keyword across both stores.
+        plugin_id: everlasting-data-labs/everlasting_data_mcp_suite
+        provider_id: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_name: everlasting-data-labs/everlasting_data_mcp_suite/everlasting_data_mcp_suite
+        provider_type: builtin
+        selected: false
+        title: Critical 1-3 Star Review Filter
+        tool_configurations: {}
+        tool_label: App Store & Google Play Reviews & Regression Analyzer
+        tool_name: appstore_reviews
+        tool_parameters:
+          action:
+            type: constant
+            value: reviews
+          countries:
+            type: mixed
+            value: '{{#1767225700001.countries#}}'
+          keyword:
+            type: mixed
+            value: '{{#1767225700001.keyword#}}'
+          limit:
+            type: variable
+            value:
+            - '1767225700001'
+            - limit
+          max_rating:
+            type: constant
+            value: 3
+          min_rating:
+            type: constant
+            value: 1
+          platform:
+            type: constant
+            value: both
+          query_or_apps:
+            type: mixed
+            value: '{{#1767225700001.apps#}}'
+          sort_by:
+            type: constant
+            value: mostCritical
+        type: tool
+      height: 90
+      id: '1767225700003'
+      position:
+        x: 400
+        y: 300
+      positionAbsolute:
+        x: 400
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Combine histograms, regression alerts & filtered negative reviews into a product/ASO report.
+        selected: false
+        template: |
+          # App Store & Google Play Regression Monitor Report
+
+          - **Apps Monitored:** {{ apps }}
+          - **Storefronts:** {{ countries }}
+          - **Critical Keyword Filter:** {{ keyword }}
+
+          ---
+
+          ## 1. Pain-Point Teardown, 5-Star Histograms & Version-Regression Alerts
+          {{ pain_points_summary }}
+
+          ---
+
+          ## 2. Filtered Critical Reviews (1-3 Stars)
+          {{ critical_reviews_summary }}
+        title: Assemble Regression Report
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1767225700001'
+          - apps
+          variable: apps
+        - value_selector:
+          - '1767225700001'
+          - countries
+          variable: countries
+        - value_selector:
+          - '1767225700001'
+          - keyword
+          variable: keyword
+        - value_selector:
+          - '1767225700002'
+          - text
+          variable: pain_points_summary
+        - value_selector:
+          - '1767225700003'
+          - text
+          variable: critical_reviews_summary
+      height: 90
+      id: '1767225700004'
+      position:
+        x: 720
+        y: 220
+      positionAbsolute:
+        x: 720
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Output formatted Markdown report and raw structured JSON for downstream alerts or LLMs.
+        outputs:
+        - value_selector:
+          - '1767225700004'
+          - output
+          variable: regression_report
+        - value_selector:
+          - '1767225700002'
+          - json
+          variable: pain_points_json
+        - value_selector:
+          - '1767225700003'
+          - json
+          variable: critical_reviews_json
+        selected: false
+        title: End
+        type: end
+      height: 116
+      id: '1767225700005'
+      position:
+        x: 1040
+        y: 220
+      positionAbsolute:
+        x: 1040
+        y: 220
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
